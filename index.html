@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TO DO — Bulma</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <section class="hero is-dark">
+      <div class="hero-body">
+        <div class="container">
+          <p class="title">TO DO Bulma</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="section">
+      <div class="container">
+        <div class="columns is-variable is-6">
+          <!-- Add task -->
+          <div class="column is-4">
+            <div class="box">
+              <h2 class="title is-5">Добавить задачу</h2>
+
+              <form action="/tasks" method="post" enctype="multipart/form-data">
+                <div class="field">
+                  <label class="label" for="new-title">Название</label>
+                  <div class="control">
+                    <input
+                      class="input"
+                      id="new-title"
+                      name="title"
+                      type="text"
+                      placeholder="Например: Купить продукты"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="new-desc">Описание</label>
+                  <div class="control">
+                    <textarea
+                      class="textarea"
+                      id="new-desc"
+                      name="description"
+                      placeholder="Детали задачи…"
+                      rows="3"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label">Файл</label>
+                  <div class="file has-name is-fullwidth">
+                    <label class="file-label">
+                      <input class="file-input" type="file" name="attachment" />
+                      <span class="file-cta">
+                        <span class="file-icon">📎</span>
+                        <span class="file-label">Загрузить файл</span>
+                      </span>
+                      <span class="file-name">
+                        Файл не выбран (без JS имя не подставится)
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field is-grouped is-justify-content-flex-end">
+                  <div class="control">
+                    <button class="button is-link" type="submit">
+                      ➕ Добавить
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- List -->
+          <div class="column is-8">
+            <div class="box">
+              <div class="level">
+                <div class="level-left">
+                  <h2 class="title is-5">Мои задачи</h2>
+                </div>
+                <div class="level-right">
+                  <span class="tag is-info is-light">Всего: 3</span>
+                  <span class="tag is-success is-light">Готово: 1</span>
+                </div>
+              </div>
+
+              <!-- TASK 1 -->
+              <div class="block">
+                <article class="box">
+                  <div class="todo-item">
+                    <input
+                      class="todo-check"
+                      type="checkbox"
+                      id="todo-1"
+                      name="done"
+                    />
+
+                    <div class="todo-text">
+                      <label class="todo-title" for="todo-1"
+                        >Купить продукты</label
+                      >
+                      <div class="todo-meta is-size-7 has-text-grey">
+                        Сегодня • Категория: Дом • Вложения: 1
+                      </div>
+
+                      <div class="tags mt-2">
+                        <span class="tag is-light">дом</span>
+                        <span class="tag is-light">срочно</span>
+                        <a
+                          class="tag is-link is-light"
+                          href="#"
+                          aria-label="Скачать файл"
+                        >
+                          📄 список.txt
+                        </a>
+                      </div>
+
+                      <details class="mt-3">
+                        <summary class="button is-small is-warning is-light">
+                          ✏️ Редактировать
+                        </summary>
+
+                        <div class="mt-3">
+                          <form
+                            action="/tasks/1"
+                            method="post"
+                            enctype="multipart/form-data"
+                          >
+                            <div class="field">
+                              <label class="label is-small" for="edit-title-1"
+                                >Название</label
+                              >
+                              <div class="control">
+                                <input
+                                  class="input is-small"
+                                  id="edit-title-1"
+                                  name="title"
+                                  type="text"
+                                  value="Купить продукты"
+                                  required
+                                />
+                              </div>
+                            </div>
+
+                            <div class="field">
+                              <label class="label is-small" for="edit-desc-1"
+                                >Описание</label
+                              >
+                              <div class="control">
+                                <textarea
+                                  class="textarea is-small"
+                                  id="edit-desc-1"
+                                  name="description"
+                                  rows="2"
+                                >
+                                Молоко, яйца, хлеб
+                                </textarea>
+                              </div>
+                            </div>
+
+                            <div class="field">
+                              <label class="label is-small"
+                                >Добавить файл</label
+                              >
+                              <div class="file is-small has-name is-fullwidth">
+                                <label class="file-label">
+                                  <input
+                                    class="file-input"
+                                    type="file"
+                                    name="attachment"
+                                  />
+                                  <span class="file-cta">
+                                    <span class="file-icon">📎</span>
+                                    <span class="file-label">Выбрать файл</span>
+                                  </span>
+                                  <span class="file-name"
+                                    >Имя файла не покажется без JS</span
+                                  >
+                                </label>
+                              </div>
+                            </div>
+
+                            <div
+                              class="field is-grouped is-justify-content-flex-end"
+                            >
+                              <div class="control">
+                                <button
+                                  class="button is-small is-link"
+                                  type="submit"
+                                >
+                                  💾 Сохранить
+                                </button>
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+                      </details>
+                    </div>
+
+                    <form action="/tasks/1/delete" method="post">
+                      <button
+                        class="button is-danger is-light"
+                        type="submit"
+                        aria-label="Удалить задачу"
+                      >
+                        🗑️
+                      </button>
+                    </form>
+                  </div>
+                </article>
+              </div>
+
+              <!-- TASK 2 -->
+              <div class="block">
+                <article class="box">
+                  <div class="todo-item">
+                    <input
+                      class="todo-check"
+                      type="checkbox"
+                      id="todo-2"
+                      name="done"
+                      checked
+                    />
+
+                    <div class="todo-text">
+                      <label class="todo-title" for="todo-2">Сдать отчёт</label>
+                      <div class="todo-meta is-size-7 has-text-grey">
+                        Вчера • Категория: Работа • Вложения: 0
+                      </div>
+
+                      <div class="tags mt-2">
+                        <span class="tag is-light">работа</span>
+                        <span class="tag is-success is-light">готово</span>
+                      </div>
+
+                      <details class="mt-3">
+                        <summary class="button is-small is-warning is-light">
+                          ✏️ Редактировать
+                        </summary>
+
+                        <div class="mt-3">
+                          <form action="/tasks/2" method="post">
+                            <div class="field">
+                              <label class="label is-small" for="edit-title-2"
+                                >Название</label
+                              >
+                              <div class="control">
+                                <input
+                                  class="input is-small"
+                                  id="edit-title-2"
+                                  name="title"
+                                  type="text"
+                                  value="Сдать отчёт"
+                                  required
+                                />
+                              </div>
+                            </div>
+
+                            <div
+                              class="field is-grouped is-justify-content-flex-end"
+                            >
+                              <div class="control">
+                                <button
+                                  class="button is-small is-link"
+                                  type="submit"
+                                >
+                                  💾 Сохранить
+                                </button>
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+                      </details>
+                    </div>
+
+                    <form action="/tasks/2/delete" method="post">
+                      <button
+                        class="button is-danger is-light"
+                        type="submit"
+                        aria-label="Удалить задачу"
+                      >
+                        🗑️
+                      </button>
+                    </form>
+                  </div>
+                </article>
+              </div>
+
+              <!-- TASK 3 -->
+              <div class="block">
+                <article class="box">
+                  <div class="todo-item">
+                    <input
+                      class="todo-check"
+                      type="checkbox"
+                      id="todo-3"
+                      name="done"
+                    />
+
+                    <div class="todo-text">
+                      <label class="todo-title" for="todo-3"
+                        >Записаться в зал</label
+                      >
+                      <div class="todo-meta is-size-7 has-text-grey">
+                        Эта неделя • Категория: Спорт • Вложения: 1
+                      </div>
+
+                      <div class="tags mt-2">
+                        <span class="tag is-light">спорт</span>
+                        <a
+                          class="tag is-link is-light"
+                          href="#"
+                          aria-label="Скачать файл"
+                        >
+                          🖼️ абонемент.png
+                        </a>
+                      </div>
+
+                      <details class="mt-3">
+                        <summary class="button is-small is-warning is-light">
+                          ✏️ Редактировать
+                        </summary>
+
+                        <div class="mt-3">
+                          <form
+                            action="/tasks/3"
+                            method="post"
+                            enctype="multipart/form-data"
+                          >
+                            <div class="field">
+                              <label class="label is-small" for="edit-title-3"
+                                >Название</label
+                              >
+                              <div class="control">
+                                <input
+                                  class="input is-small"
+                                  id="edit-title-3"
+                                  name="title"
+                                  type="text"
+                                  value="Записаться в зал"
+                                  required
+                                />
+                              </div>
+                            </div>
+
+                            <div class="field">
+                              <label class="label is-small"
+                                >Загрузить файл</label
+                              >
+                              <div class="file is-small has-name is-fullwidth">
+                                <label class="file-label">
+                                  <input
+                                    class="file-input"
+                                    type="file"
+                                    name="attachment"
+                                  />
+                                  <span class="file-cta">
+                                    <span class="file-icon">📎</span>
+                                    <span class="file-label">Выбрать файл</span>
+                                  </span>
+                                  <span class="file-name"
+                                    >Без JS не покажем имя</span
+                                  >
+                                </label>
+                              </div>
+                            </div>
+
+                            <div
+                              class="field is-grouped is-justify-content-flex-end"
+                            >
+                              <div class="control">
+                                <button
+                                  class="button is-small is-link"
+                                  type="submit"
+                                >
+                                  💾 Сохранить
+                                </button>
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+                      </details>
+                    </div>
+
+                    <form action="/tasks/3/delete" method="post">
+                      <button
+                        class="button is-danger is-light"
+                        type="submit"
+                        aria-label="Удалить задачу"
+                      >
+                        🗑️
+                      </button>
+                    </form>
+                  </div>
+                </article>
+              </div>
+
+              <hr />
+
+              <div class="buttons is-right">
+                <a class="button is-light" href="/tasks?filter=all">Все</a>
+                <a class="button is-light" href="/tasks?filter=active"
+                  >Активные</a
+                >
+                <a class="button is-light" href="/tasks?filter=done">Готовые</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

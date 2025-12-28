@@ -1,0 +1,38 @@
+/* ===== TO DO (no JS) custom styles ===== */
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.todo-check {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.todo-text {
+  flex: 1 1 auto;
+}
+
+.todo-title {
+  font-weight: 600;
+}
+
+/* Выполненная задача: зачёркивание + бледнее текст */
+.todo-check:checked + .todo-text .todo-title,
+.todo-check:checked + .todo-text .todo-meta {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Аккуратный summary у details */
+details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
